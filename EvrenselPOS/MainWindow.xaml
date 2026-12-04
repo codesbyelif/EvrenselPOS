@@ -1,0 +1,106 @@
+﻿<Window x:Class="EvrenselPOS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Evrensel Akıllı POS - Satış Ekranı" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen" Background="#1E1E1E">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SOL PANEL: Barkod, Numpad, Sepet ve Toplam -->
+        <Grid Grid.Column="0" Margin="0,0,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 1. Barkod Giriş -->
+            <TextBox x:Name="TxtBarkod" Grid.Row="0" Height="35" FontSize="16" FontWeight="Bold" 
+                     Background="#252526" Foreground="White" VerticalContentAlignment="Center" 
+                     Padding="5,0,0,0" Margin="0,0,0,8" KeyDown="TxtBarkod_KeyDown"/>
+
+            <!-- 2. Numpad -->
+            <UniformGrid Grid.Row="1" Rows="2" Columns="5" Margin="0,0,0,8" Height="85">
+                <Button Content="1" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+                <Button Content="2" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+                <Button Content="3" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+                <Button Content="4" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+                <Button Content="5" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+                <Button Content="6" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+                <Button Content="7" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+                <Button Content="8" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+                <Button Content="9" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+                <Button Content="0" Click="Numpad_Click" FontSize="15" FontWeight="Bold" Margin="1" Background="#333337" Foreground="White"/>
+            </UniformGrid>
+
+            <!-- 3. Sepet Tablosu -->
+            <DataGrid x:Name="DgSepet" Grid.Row="2" AutoGenerateColumns="False" 
+                      Background="#252526" RowBackground="#2D2D30" AlternatingRowBackground="#252526" 
+                      Foreground="White" HeadersVisibility="Column" GridLinesVisibility="Horizontal" 
+                      HorizontalGridLinesBrush="#3E3E42" IsReadOnly="True" Margin="0,0,0,8">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#333337"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="12"/>
+                        <Setter Property="Height" Value="28"/>
+                        <Setter Property="Padding" Value="4,0,0,0"/>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Ürün Adı" Binding="{Binding UrunAdi}" Width="*"/>
+                    <DataGridTextColumn Header="Adet" Binding="{Binding Miktar}" Width="45"/>
+                    <DataGridTextColumn Header="Fiyat" Binding="{Binding BirimFiyat, StringFormat={}{0:N2} ₺}" Width="60"/>
+                    <DataGridTextColumn Header="Toplam" Binding="{Binding Toplam, StringFormat={}{0:N2} ₺}" Width="65"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- 4. Sol Alt Toplam Kutusu -->
+            <Border Grid.Row="3" Background="#007ACC" Padding="10,5" CornerRadius="3" Height="50">
+                <DockPanel VerticalAlignment="Center">
+                    <TextBlock Text="TOPLAM:" Foreground="White" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="LblToplamTutar" Text="0.00 ₺" Foreground="#00FFCC" FontSize="24" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- SAĞ PANEL: Kategoriler, Ürünler ve Alt Butonlar -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 1. Üst Kategori Menüsü -->
+            <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,8">
+                <StackPanel x:Name="PnlKategoriler" Orientation="Horizontal"/>
+            </ScrollViewer>
+
+            <!-- 2. Ürün Izgarası (Sıkılaştırılmış Bitişik Düzen) -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <UniformGrid x:Name="GridUrunler" Columns="4" VerticalAlignment="Top"/>
+            </ScrollViewer>
+
+            <!-- 3. Sağ Alt Yan Yana 4 Buton -->
+            <Grid Grid.Row="2" Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="FİŞ İPTAL" Background="#D9534F" Foreground="White" FontSize="15" FontWeight="Bold" Height="50" Margin="0,0,2,0" Click="BtnIptal_Click"/>
+                <Button Grid.Column="1" Content="NAKİT (F1)" Background="#5CB85C" Foreground="White" FontSize="15" FontWeight="Bold" Height="50" Margin="2,0,2,0" Click="BtnNakit_Click"/>
+                <Button Grid.Column="2" Content="KART (F2)" Background="#0275D8" Foreground="White" FontSize="15" FontWeight="Bold" Height="50" Margin="2,0,2,0" Click="BtnKart_Click"/>
+                <Button Grid.Column="3" Content="TAHSİLAT / DİĞER" Background="#F0AD4E" Foreground="White" FontSize="15" FontWeight="Bold" Height="50" Margin="2,0,0,0" Click="BtnDiger_Click"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
